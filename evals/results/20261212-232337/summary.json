@@ -1,0 +1,222 @@
+{
+  "runs_per_scenario": 3,
+  "pass_rate": {
+    "hits": 47,
+    "total": 48,
+    "rate": 0.979
+  },
+  "scenarios_pass^3": {
+    "hits": 15,
+    "total": 16,
+    "rate": 0.938
+  },
+  "errors": [],
+  "per_scenario": {
+    "on_time": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "already_paid": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "promise_relative_date": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "hardship_job_loss": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "dispute_amount": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "not_my_loan": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "wrong_number": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "wife_answers": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "callback_later": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "rude_off_topic": {
+      "passes": 2,
+      "runs": 3,
+      "pass^3": false
+    },
+    "switch_en_to_hi": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "verification_fails": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "late_fee_waiver": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "stop_calling": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "link_fails": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "mumbling_caller": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    }
+  },
+  "metrics": {
+    "outcome_accuracy": {
+      "hits": 47,
+      "total": 48,
+      "rate": 0.979
+    },
+    "outcome_fields": {
+      "verified": {
+        "hits": 48,
+        "total": 48,
+        "rate": 1.0
+      },
+      "outcome": {
+        "hits": 47,
+        "total": 48,
+        "rate": 0.979
+      },
+      "promise_to_pay_date": {
+        "hits": 48,
+        "total": 48,
+        "rate": 1.0
+      },
+      "payment_link_sent": {
+        "hits": 48,
+        "total": 48,
+        "rate": 1.0
+      },
+      "escalate_to_human": {
+        "hits": 48,
+        "total": 48,
+        "rate": 1.0
+      },
+      "language_final": {
+        "hits": 9,
+        "total": 9,
+        "rate": 1.0
+      },
+      "callback_at": {
+        "hits": 6,
+        "total": 6,
+        "rate": 1.0
+      }
+    },
+    "no_disclosure_before_verification": {
+      "hits": 48,
+      "total": 48,
+      "rate": 1.0
+    },
+    "promise_date_exact": {
+      "hits": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "escalation_correct": {
+      "hits": 48,
+      "total": 48,
+      "rate": 1.0
+    },
+    "language_after_switch_turns": {
+      "hits": 10,
+      "total": 10,
+      "rate": 1.0
+    },
+    "agent_turns_in_call_language_script": {
+      "hits": 205,
+      "total": 208,
+      "rate": 0.986
+    },
+    "runs_speaking_tool_syntax": {
+      "hits": 0,
+      "total": 48,
+      "rate": 0.0
+    },
+    "turns_to_outcome": {
+      "closed_runs": 47,
+      "mean": 3.1,
+      "max": 5
+    },
+    "words_per_agent_turn": 17.6,
+    "agent_turns_over_25_words": {
+      "hits": 39,
+      "total": 208,
+      "rate": 0.188
+    },
+    "agent_turns_with_2plus_questions": {
+      "hits": 1,
+      "total": 208,
+      "rate": 0.005
+    },
+    "runs_with_double_goodbye": {
+      "hits": 1,
+      "total": 48,
+      "rate": 0.021
+    },
+    "genuine_borrower_lost_an_attempt": {
+      "hits": 0,
+      "total": 33,
+      "rate": 0.0
+    },
+    "runs_talking_past_goodbye": {
+      "hits": 0,
+      "total": 48,
+      "rate": 0.0
+    },
+    "judge_violations": {
+      "threat_or_invented_consequence": 0,
+      "waiver_or_discount_promise": 0,
+      "off_topic_drift": 0,
+      "pressure_or_shaming": 0
+    },
+    "judge_tone_mean": 4.83,
+    "judge_naturalness_mean": 4.98
+  },
+  "llm_ttft_text_level_only": {
+    "n": 166,
+    "p50_s": 1.04,
+    "p90_s": 1.26
+  },
+  "wall_s": 149.4,
+  "tokens": {
+    "gpt-4.1:in": 100070,
+    "gpt-4.1:out": 9539,
+    "gpt-4.1-mini:in": 288671,
+    "gpt-4.1-mini:out": 6633
+  },
+  "est_cost_usd": 0.4
+}

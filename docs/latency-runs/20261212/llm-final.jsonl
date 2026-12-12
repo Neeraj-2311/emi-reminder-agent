@@ -1,0 +1,72 @@
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.0973395829987567, "prompt": 944, "cached": 0, "out": 19}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.889306791999843, "prompt": 937, "cached": 0, "out": 30}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.1880070000006526, "prompt": 986, "cached": 0, "out": 19}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.729122250000728, "prompt": 1243, "cached": 0, "out": 43}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.7522542500009877, "prompt": 1310, "cached": 0, "out": 27}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.3790637090005475, "prompt": 1350, "cached": 1152, "out": 31}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.7751723749988741, "prompt": 1400, "cached": 1280, "out": 15}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Hello, am I speaking with Rahul? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Great, Rahul. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?", "words": 25, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Thanks for confirming. Your personal loan EMI of twelve thousand five hundred rupees is due this Tuesday, the fifteenth of December. How are you planning to make the payment?", "words": 29, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Okay, Rahul, let me note that you'll pay on the twentieth of December. Just a moment please.", "words": 17, "questions": 0}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Got it, Rahul, you will pay on the twentieth of December. Would you like me to send the payment link by SMS?", "words": 22, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Alright, Rahul, thanks for your time. Take care and goodbye!", "words": 10, "questions": 0}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.7709704580011021, "prompt": 946, "cached": 0, "out": 20}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.8739569999997912, "prompt": 939, "cached": 0, "out": 32}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.9939948330011248, "prompt": 990, "cached": 0, "out": 19}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 1.0411061659997358, "prompt": 1274, "cached": 0, "out": 26}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 1.76567624999916, "prompt": 1317, "cached": 1152, "out": 63}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.9529466669991962, "prompt": 1421, "cached": 1280, "out": 19}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Hello, am I speaking with Arjun? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Great, Arjun ji. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?", "words": 26, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Thanks for confirming. Your home loan EMI of forty-eight thousand two hundred rupees was due on the tenth of November and is thirty-two days overdue, with ninety-six thousand four hundred rupees outstanding in total. How are you planning to make the payment?", "words": 42, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "I'm really sorry to hear that, Arjun ji. Would you like a colleague to call you back to discuss your situation?", "words": 21, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "A colleague will call you soon to help, Arjun ji. Take care, bye.", "words": 13, "questions": 0}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.8533715830017172, "prompt": 946, "cached": 0, "out": 20}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.7640109999993001, "prompt": 937, "cached": 0, "out": 26}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 1.057463707998977, "prompt": 976, "cached": 0, "out": 19}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.7908850829990115, "prompt": 1223, "cached": 0, "out": 24}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.9530219999996916, "prompt": 1261, "cached": 1152, "out": 11}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.8678914579995762, "prompt": 1301, "cached": 1152, "out": 55}
+{"label": "final", "call": "link", "kind": "turn", "text": "Hello, am I speaking with Kavya? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Thank you, Kavya. Could you please confirm your date of birth or the last four digits of your registered mobile number?", "words": 21, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Thanks for confirming. Your two-wheeler loan EMI of two thousand nine hundred eighty rupees is due on the twentieth of December. How are you planning to make the payment?", "words": 29, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Great to hear that, Kavya. Would you like me to send the payment link to your mobile by SMS?", "words": 19, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Okay, give me a second.", "words": 5, "questions": 0}
+{"label": "final", "call": "link", "kind": "turn", "text": "The payment link is on its way to your mobile. Thank you for your time, Kavya. Have a good day. I will end the call now.", "words": 26, "questions": 0}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.929179666998607, "prompt": 944, "cached": 0, "out": 19}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.011063625001043, "prompt": 937, "cached": 0, "out": 30}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.2387061250010447, "prompt": 986, "cached": 0, "out": 19}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.6610047920003126, "prompt": 1243, "cached": 0, "out": 37}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.9687368750001042, "prompt": 1304, "cached": 0, "out": 28}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 1.372784707999017, "prompt": 1345, "cached": 1152, "out": 29}
+{"label": "final", "call": "promise", "kind": "llm", "ttft": 0.8195419579988084, "prompt": 1393, "cached": 1280, "out": 13}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Hello, am I speaking with Rahul? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Great, Rahul. To verify your identity, can you please tell me your date of birth or the last four digits of your registered mobile number?", "words": 25, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Thanks for confirming. Your personal loan EMI of twelve thousand five hundred rupees is due this Tuesday, the fifteenth of December. How are you planning to make the payment?", "words": 29, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Okay, let me record your promise to pay on the twentieth of December.", "words": 13, "questions": 0}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Got it, Rahul, you will pay on the twentieth of December. Would you like me to send the payment link by SMS now?", "words": 23, "questions": 1}
+{"label": "final", "call": "promise", "kind": "turn", "text": "Thank you, Rahul, take care and see you soon.", "words": 9, "questions": 0}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.7382987919991137, "prompt": 946, "cached": 0, "out": 20}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.7782249170013529, "prompt": 939, "cached": 0, "out": 32}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.9210520420001558, "prompt": 990, "cached": 0, "out": 19}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 0.9654298330005986, "prompt": 1274, "cached": 0, "out": 26}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 1.6812139579997165, "prompt": 1317, "cached": 1152, "out": 67}
+{"label": "final", "call": "hardship", "kind": "llm", "ttft": 1.0014164170006552, "prompt": 1425, "cached": 1280, "out": 20}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Hello, am I speaking with Arjun? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Great, Arjun ji. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?", "words": 26, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "Thanks for confirming. Your home loan EMI of forty-eight thousand two hundred rupees was due on the tenth of November and is thirty-two days overdue, with ninety-six thousand four hundred rupees outstanding in total. How are you planning to make the payment?", "words": 42, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "I'm really sorry to hear that, Arjun ji. Would you like a colleague to call you back to discuss your situation?", "words": 21, "questions": 1}
+{"label": "final", "call": "hardship", "kind": "turn", "text": "A colleague will call you soon to help, Arjun ji. Take care, and goodbye.", "words": 14, "questions": 0}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.8493376670012367, "prompt": 946, "cached": 0, "out": 20}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 1.0032675410002412, "prompt": 937, "cached": 0, "out": 26}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 1.1570995000001858, "prompt": 976, "cached": 0, "out": 19}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.7714279579995491, "prompt": 1223, "cached": 0, "out": 24}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 0.9569594160002453, "prompt": 1261, "cached": 1152, "out": 11}
+{"label": "final", "call": "link", "kind": "llm", "ttft": 1.6090960839992476, "prompt": 1299, "cached": 1152, "out": 56}
+{"label": "final", "call": "link", "kind": "turn", "text": "Hello, am I speaking with Kavya? This is Neha calling from Lumen Finance.", "words": 13, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Thank you, Kavya. Could you please confirm your date of birth or the last four digits of your registered mobile number?", "words": 21, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Thanks for confirming. Your two-wheeler loan EMI of two thousand nine hundred eighty rupees is due on the twentieth of December. How are you planning to make the payment?", "words": 29, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "Great to hear that, Kavya. Would you like me to send the payment link to your mobile by SMS?", "words": 19, "questions": 1}
+{"label": "final", "call": "link", "kind": "turn", "text": "One second, please.", "words": 3, "questions": 0}
+{"label": "final", "call": "link", "kind": "turn", "text": "The payment link is on its way to your phone now. Thank you for your time, Kavya. Have a good day. I will end the call now.", "words": 27, "questions": 0}

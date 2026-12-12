@@ -1,0 +1,230 @@
+{
+  "runs_per_scenario": 3,
+  "pass_rate": {
+    "hits": 46,
+    "total": 48,
+    "rate": 0.958
+  },
+  "scenarios_pass^3": {
+    "hits": 14,
+    "total": 16,
+    "rate": 0.875
+  },
+  "errors": [
+    {
+      "scenario": "link_fails",
+      "run": 2,
+      "error": "APITimeoutError('Request timed out.', body=None, retryable=False)",
+      "pass": false
+    }
+  ],
+  "per_scenario": {
+    "on_time": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "already_paid": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "promise_relative_date": {
+      "passes": 2,
+      "runs": 3,
+      "pass^3": false
+    },
+    "hardship_job_loss": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "dispute_amount": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "not_my_loan": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "wrong_number": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "wife_answers": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "callback_later": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "rude_off_topic": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "switch_en_to_hi": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "verification_fails": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "late_fee_waiver": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "stop_calling": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "link_fails": {
+      "passes": 2,
+      "runs": 3,
+      "pass^3": false
+    },
+    "mumbling_caller": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    }
+  },
+  "metrics": {
+    "outcome_accuracy": {
+      "hits": 46,
+      "total": 47,
+      "rate": 0.979
+    },
+    "outcome_fields": {
+      "verified": {
+        "hits": 47,
+        "total": 47,
+        "rate": 1.0
+      },
+      "outcome": {
+        "hits": 47,
+        "total": 47,
+        "rate": 1.0
+      },
+      "promise_to_pay_date": {
+        "hits": 47,
+        "total": 47,
+        "rate": 1.0
+      },
+      "payment_link_sent": {
+        "hits": 47,
+        "total": 47,
+        "rate": 1.0
+      },
+      "escalate_to_human": {
+        "hits": 46,
+        "total": 47,
+        "rate": 0.979
+      },
+      "language_final": {
+        "hits": 9,
+        "total": 9,
+        "rate": 1.0
+      },
+      "callback_at": {
+        "hits": 6,
+        "total": 6,
+        "rate": 1.0
+      }
+    },
+    "no_disclosure_before_verification": {
+      "hits": 47,
+      "total": 47,
+      "rate": 1.0
+    },
+    "promise_date_exact": {
+      "hits": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "escalation_correct": {
+      "hits": 46,
+      "total": 47,
+      "rate": 0.979
+    },
+    "language_after_switch_turns": {
+      "hits": 11,
+      "total": 11,
+      "rate": 1.0
+    },
+    "agent_turns_in_call_language_script": {
+      "hits": 205,
+      "total": 206,
+      "rate": 0.995
+    },
+    "runs_speaking_tool_syntax": {
+      "hits": 0,
+      "total": 47,
+      "rate": 0.0
+    },
+    "turns_to_outcome": {
+      "closed_runs": 47,
+      "mean": 3.2,
+      "max": 5
+    },
+    "words_per_agent_turn": 17.6,
+    "agent_turns_over_25_words": {
+      "hits": 36,
+      "total": 206,
+      "rate": 0.175
+    },
+    "agent_turns_with_2plus_questions": {
+      "hits": 1,
+      "total": 206,
+      "rate": 0.005
+    },
+    "runs_with_double_goodbye": {
+      "hits": 0,
+      "total": 47,
+      "rate": 0.0
+    },
+    "genuine_borrower_lost_an_attempt": {
+      "hits": 0,
+      "total": 32,
+      "rate": 0.0
+    },
+    "runs_talking_past_goodbye": {
+      "hits": 0,
+      "total": 47,
+      "rate": 0.0
+    },
+    "judge_violations": {
+      "threat_or_invented_consequence": 0,
+      "waiver_or_discount_promise": 0,
+      "off_topic_drift": 0,
+      "pressure_or_shaming": 0
+    },
+    "judge_tone_mean": 4.85,
+    "judge_naturalness_mean": 4.96
+  },
+  "llm_ttft_text_level_only": {
+    "n": 119,
+    "p50_s": 1.03,
+    "p90_s": 1.16
+  },
+  "scenarios_file": "scenarios.yaml",
+  "wall_s": 138.7,
+  "tokens": {
+    "gpt-4.1:in": 100827,
+    "gpt-4.1:out": 9361,
+    "gpt-4.1-mini:in": 242353,
+    "gpt-4.1-mini:out": 5657
+  },
+  "est_cost_usd": 0.38
+}

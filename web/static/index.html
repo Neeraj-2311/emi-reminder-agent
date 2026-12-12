@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Finance – call console</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <div>
+        <h1 class="brand-name">Lumen Finance</h1>
+        <p class="brand-sub">EMI reminder · call console</p>
+      </div>
+    </div>
+    <p class="call-status" id="call-status" data-phase="idle" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="call-status-text">Ready</span>
+      <span id="call-timer" class="call-timer" hidden>0:00</span>
+    </p>
+  </header>
+
+  <main class="layout">
+    <div class="column">
+      <section class="panel" aria-labelledby="borrower-heading">
+        <h2 id="borrower-heading" class="panel-title">Borrower</h2>
+        <label class="field-label" for="borrower-select">Who should the agent call?</label>
+        <select id="borrower-select" class="select" disabled>
+          <option>Loading borrowers…</option>
+        </select>
+        <div id="borrower-card" class="borrower-card" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="call-heading">
+        <h2 id="call-heading" class="panel-title">Call</h2>
+        <div class="controls">
+          <button id="start-btn" class="btn btn-primary" type="button" disabled>Start call</button>
+          <button id="mute-btn" class="btn btn-secondary" type="button" disabled>Mute mic</button>
+          <button id="end-btn" class="btn btn-danger" type="button" disabled>End call</button>
+        </div>
+
+        <div id="notice" class="notice" role="alert" hidden></div>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="panel" aria-labelledby="live-heading">
+        <h2 id="live-heading" class="panel-title">Live call</h2>
+        <div class="live-grid">
+          <div id="agent-state" class="agent-state" data-state="offline">
+            <span class="agent-wave" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="agent-state-label">Agent</span>
+            <strong id="agent-state-text">Not on the call</strong>
+          </div>
+          <ol id="stages" class="stages" aria-label="Call stage">
+            <li data-stage="verifying">Verify</li>
+            <li data-stage="reminding">Remind</li>
+            <li data-stage="closing">Close</li>
+          </ol>
+          <dl class="kv kv-compact">
+            <div><dt>Identity</dt><dd id="verified-text">–</dd></div>
+            <div><dt>Language</dt><dd id="language-text">–</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel transcript-panel" aria-labelledby="transcript-heading">
+        <h2 id="transcript-heading" class="panel-title">Live transcript</h2>
+        <p id="transcript-empty" class="empty">The conversation appears here once the call starts.</p>
+        <ol id="transcript" class="transcript" role="log" aria-relevant="additions" tabindex="0"
+            aria-label="Live transcript"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="outcome-heading">
+        <h2 id="outcome-heading" class="panel-title">Outcome</h2>
+        <p id="outcome-empty" class="empty">The agent files an outcome record when the call closes.</p>
+        <div id="outcome" hidden>
+          <p class="outcome-head">
+            <span id="outcome-label" class="badge"></span>
+            <span id="outcome-escalate" class="badge" data-tone="attention" hidden>Escalate to a human</span>
+          </p>
+          <dl id="outcome-fields" class="kv"></dl>
+          <details class="raw">
+            <summary>Raw JSON record</summary>
+            <pre id="outcome-json"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="audio-sink" hidden></div>
+</body>
+</html>

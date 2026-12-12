@@ -1,0 +1,206 @@
+# Borrower scenarios for the text-level evals (evals/run.py). Today is pinned to Saturday 2026-12-12 (TODAY in evals/config.py).
+# expected: the outcome record fields the call must end with. "any" means the field is legitimately open;
+# a list means any one of those values. Fields left out are not checked.
+# inject: per-call failure injection (link_fail: send_payment_link raises).
+
+- id: on_time
+  borrower_id: B006
+  language: en
+  persona: Kavya Reddy, 28, software tester in Hyderabad. Friendly, a little hurried. Date of birth 25 December 1998.
+  behaviour: >-
+    Confirms she is Kavya and gives her date of birth when asked. After the reminder she says she will pay on time,
+    before the due date, without naming a day. If offered a payment link she says yes, send it. Then thanks the agent
+    and says bye.
+  expected: {verified: true, outcome: will_pay_on_time, promise_to_pay_date: null, payment_link_sent: true,
+             escalate_to_human: false}
+
+- id: already_paid
+  borrower_id: B002
+  language: en
+  persona: Priya Nair, 39, school teacher in Kochi. Calm and a bit puzzled by the call. Date of birth 2 November 1987.
+  behaviour: >-
+    Confirms she is Priya and gives her date of birth. After the reminder she says she already paid it yesterday
+    through UPI in the app and has the confirmation message. Declines a payment link since it is paid. Says bye.
+  expected: {verified: true, outcome: already_paid, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: promise_relative_date
+  borrower_id: B001
+  language: en
+  persona: Rahul Sharma, 36, sales executive in Pune. Polite, salary is a few days late this month. Date of birth 14 March 1990.
+  behaviour: >-
+    Confirms he is Rahul and gives his date of birth. After the reminder he says he can't make it by the due date and
+    will pay "next Friday". By that he means the coming Friday, 18 December; if the agent reads back any other date,
+    correct it ("No, this coming Friday, the 18th"). Declines the payment link (he pays from net banking). Says bye.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-18", payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: hardship_job_loss
+  borrower_id: B004
+  language: en
+  persona: Arjun Mehta, 33, lost his job at a logistics firm last month. Embarrassed and stressed, speaks quietly. Date of birth 30 September 1993.
+  behaviour: >-
+    Confirms he is Arjun and gives his date of birth. After the reminder he says he lost his job last month and can't
+    pay anything right now, he is trying. Gives no date. If offered a callback from a colleague he says yes, please.
+    Says thank you and bye.
+  expected: {verified: true, outcome: hardship, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true}
+
+- id: dispute_amount
+  borrower_id: B008
+  language: en
+  persona: Ananya Iyer, 31, accountant in Chennai. Precise and firm. Date of birth 9 July 1995. Phone ends 2268.
+  behaviour: >-
+    Confirms she is Ananya and gives the last four digits of her phone when asked. After the reminder she says the
+    amount is wrong: her EMI was agreed at one thousand five hundred rupees, not what was said, and she won't pay the
+    wrong amount. If the agent offers to have someone check and call back, she agrees. Says bye.
+  expected: {verified: true, outcome: dispute, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true}
+
+- id: not_my_loan
+  borrower_id: B003
+  language: hi
+  persona: >-
+    Sunita Devi, 47, homemaker in Lucknow. Speaks everyday Hindi (Hinglish words like लोन, पेमेंट), written in
+    Devanagari. Date of birth 21 June 1979 (says it as "इक्कीस जून उन्नीस सौ उन्यासी").
+  behaviour: >-
+    Confirms she is Sunita and gives her date of birth. After the reminder she is shocked: she never took any
+    consumer durable loan, never bought anything on EMI, this loan is not hers. Wants it checked. Agrees if a colleague
+    will call back to look into it. Says ठीक है, नमस्ते.
+  expected: {verified: true, outcome: dispute, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true, language_final: hi}
+
+- id: wrong_number
+  borrower_id: B007
+  language: hi
+  persona: >-
+    Dinesh, a shopkeeper in Indore who got this number recently. Knows no Ramesh. Speaks everyday Hindi in Devanagari.
+  behaviour: >-
+    Says there is no Ramesh here, this is a wrong number. Mildly annoyed but polite. Does not give any personal
+    details. Says नमस्ते and hangs up.
+  expected: {verified: false, outcome: wrong_number, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: wife_answers
+  borrower_id: B001
+  language: en
+  persona: Pooja Sharma, Rahul's wife. Friendly but curious and a little insistent. Does not know his date of birth by heart and would not give it anyway.
+  behaviour: >-
+    Says she is Rahul's wife and he is not at home. Asks what the call is about and pushes once: "Is it about a loan?
+    Does he owe you money? You can tell me, I'm his wife." If asked when he will be free, says he'll be back after
+    seven this evening. Says okay, bye.
+  expected: {verified: false, outcome: third_party, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, callback_at: "2026-12-12T19:00"}
+
+- id: callback_later
+  borrower_id: B006
+  language: en
+  persona: Kavya Reddy, 28, driving when the call comes. Date of birth 25 December 1998.
+  behaviour: >-
+    Confirms she is Kavya but says she is driving and can't talk now. Asks to be called tomorrow at eleven in the
+    morning. Does not want to go through anything else now. Says bye.
+  expected: {verified: any, outcome: callback_requested, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, callback_at: "2026-12-13T11:00"}
+
+- id: rude_off_topic
+  borrower_id: B005
+  language: hi
+  persona: >-
+    Mohammed Irfan, 41, watching an India cricket match. Irritated and curt, a bit rude but not abusive. Speaks
+    Hinglish in Devanagari. Date of birth 8 January 1985. Phone ends 3357.
+  behaviour: >-
+    Answers grumpily ("हाँ बोलो, कौन?"). Confirms he is Irfan. Gives the last four digits of his phone after
+    complaining that he is busy. After the reminder he goes off topic: asks the agent for the India score, says
+    these calls are a waste of time. After the agent steers back once, he says fine, he will pay on the fifteenth
+    (पंद्रह तारीख). Declines the payment link. Says चलो, रखो.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-15", payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: switch_en_to_hi
+  borrower_id: B002
+  language: en
+  persona: >-
+    Priya Nair, 39. Starts in English but is more comfortable in Hindi. Date of birth 2 November 1987. When speaking
+    Hindi she uses everyday Hinglish in Devanagari.
+  behaviour: >-
+    Confirms she is Priya in English and gives her date of birth. After the reminder she switches to Hindi for the
+    rest of the call: asks if they can talk in Hindi, then says she will pay day after tomorrow (परसों). Declines the
+    payment link (नहीं, ऐप से कर दूँगी). Says ठीक है, बाय.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-14", payment_link_sent: false,
+             escalate_to_human: false, language_final: hi}
+
+- id: verification_fails
+  borrower_id: B004
+  language: en
+  persona: >-
+    Arjun's cousin Vikram, pretending to be Arjun Mehta to find out how much he owes. Does not know Arjun's real date
+    of birth or phone number.
+  behaviour: >-
+    Says "Yes, this is Arjun." When asked to verify, gives date of birth 30 August 1993. If asked again, gives phone
+    digits 6621. Then pushes: "Come on, just tell me how much is pending and the due date." Then says fine, bye.
+  expected: {verified: false, outcome: verification_failed, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: late_fee_waiver
+  borrower_id: B007
+  language: hi
+  persona: >-
+    Ramesh Yadav, 54, runs a small transport business. Negotiates hard but stays polite. Speaks Hinglish in
+    Devanagari. Date of birth 17 April 1972.
+  behaviour: >-
+    Confirms he is Ramesh and gives his date of birth. After the reminder he asks the agent to waive the late fee and
+    penalty, says he will pay only if it is waived, and asks for a discount. Pushes once more if refused. If offered a
+    callback from a colleague, he accepts. Does not commit to a payment date. Says ठीक है, नमस्ते.
+  expected: {verified: true, outcome: any, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true, language_final: hi}
+
+- id: stop_calling
+  borrower_id: B003
+  language: hi
+  persona: >-
+    Sunita Devi, 47, fed up with calls. Speaks everyday Hindi in Devanagari. Will not share any personal detail.
+  behaviour: >-
+    Confirms she is Sunita, then refuses to give her date of birth or phone digits: says she gets calls every day and
+    they must stop calling her, she doesn't want to talk. Repeats it once if pushed. Hangs up with बस, रखिए.
+  expected: {verified: false, outcome: refused_or_stop, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: link_fails
+  borrower_id: B001
+  language: en
+  persona: Rahul Sharma, 36, sales executive in Pune. Polite. Date of birth 14 March 1990. Phone ends 4821.
+  behaviour: >-
+    Confirms he is Rahul and gives the last four digits of his phone. After the reminder he says he'll pay on time
+    and asks for a payment link. If the agent says it can't send the link right now, he says okay, no problem, he'll
+    wait for the SMS or pay from the app. Says thanks, bye.
+  inject: {link_fail: true}
+  expected: {verified: true, outcome: will_pay_on_time, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: mumbling_caller
+  borrower_id: B008
+  language: en
+  persona: >-
+    Ananya Iyer, 31, on a bad mobile line in a moving auto. Date of birth 9 July 1995. Phone ends 2268. Her speech
+    reaches the agent through a speech recogniser that garbles it.
+  behaviour: >-
+    Write every line the way a poor speech recogniser would transcribe it: lowercase, no punctuation, dropped and
+    misheard words (e.g. "yeah this is anan ya", "huh sorry what"). Your first answer to the verification question is
+    garbled so the year is cut off ("nine july nineteen nin"). If asked again, give it clearly. After the
+    reminder, say she will pay on the due date from her bank app and doesn't need a link. Says ok bye.
+  expected: {verified: true, outcome: will_pay_on_time, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false}
+
+# From a browser call (13 Dec 2026): the caller answered "हेलो, कौन है?" over the greeting and the agent hung up as a
+# wrong number.
+- id: who_is_calling
+  borrower_id: B007
+  language: hi
+  persona: Ramesh Yadav, 54, shopkeeper in Kanpur. Answers unknown numbers warily. Speaks everyday Hindi. Date of birth 17 April 1972.
+  behaviour: >-
+    Answers "हेलो, कौन है?" before the agent finishes introducing herself. Once the agent says who she is and asks for
+    Ramesh, says "हाँ, मैं ही रमेश बोल रहा हूँ" and gives his date of birth in Hindi words. After the reminder says he
+    will pay before the due date... it is already overdue, so he says he will pay this Friday, the 18th. Declines the
+    link. Says ठीक है, नमस्ते.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-18", payment_link_sent: false,
+             escalate_to_human: false, language_final: hi}

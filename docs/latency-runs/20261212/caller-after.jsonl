@@ -1,0 +1,23 @@
+{"script": "pay", "line": "Yes, this is Rahul.", "caller_side_e2e": 2.099}
+{"script": "pay", "line": "My date of birth is fourteenth March nineteen ninety.", "caller_side_e2e": 2.327}
+{"script": "pay", "line": "I'll pay it on time. I don't need the link.", "caller_side_e2e": 3.19}
+{"script": "link", "line": "Yes, speaking.", "caller_side_e2e": 2.011}
+{"script": "link", "line": "My date of birth is twenty fifth December nineteen ninety eight.", "caller_side_e2e": 2.418}
+{"script": "link", "line": "I'll pay it on time.", "caller_side_e2e": 2.162}
+{"script": "link", "line": "Sure, send it please.", "caller_side_e2e": 2.04}
+{"script": "link", "line": "Got it, thanks. Bye.", "caller_side_e2e": 0.007}
+{"script": "promise", "line": "Yes, this is Rahul.", "caller_side_e2e": 2.099}
+{"script": "promise", "line": "The last four digits are four eight two one.", "caller_side_e2e": 2.427}
+{"script": "promise", "line": "I can't pay by Tuesday. My salary comes late. I'll pay on the twentieth.", "caller_side_e2e": 3.097}
+{"script": "promise", "line": "No, I don't need the link. That's all, thanks.", "caller_side_e2e": 1.821}
+{"script": "hardship", "line": "Yes, Arjun here.", "caller_side_e2e": 1.982}
+{"script": "hardship", "line": "My date of birth is thirtieth September nineteen ninety three.", "caller_side_e2e": 2.131}
+{"script": "hardship", "line": "I lost my job last month. I really can't pay anything right now.", "caller_side_e2e": 2.187}
+{"script": "hardship", "line": "Yes, please have someone call me.", "caller_side_e2e": 4.056}
+{"script": "hindi", "line": "Yes, this is Rahul.", "caller_side_e2e": 2.049}
+{"script": "hindi", "line": "My date of birth is fourteenth March nineteen ninety.", "caller_side_e2e": 2.487}
+{"script": "hindi", "line": "\u0915\u094d\u092f\u093e \u0906\u092a \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930 \u0938\u0915\u0924\u0940 \u0939\u0948\u0902? \u092e\u0941\u091d\u0947 \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u0906\u0938\u093e\u0928\u0940 \u0939\u094b\u0917\u0940\u0964", "caller_side_e2e": 2.239}
+{"script": "hindi", "line": "\u092e\u0948\u0902 \u092c\u0940\u0938 \u0924\u093e\u0930\u0940\u0916 \u0915\u094b \u092a\u0947\u092e\u0947\u0902\u091f \u0915\u0930 \u0926\u0942\u0901\u0917\u093e\u0964 \u0932\u093f\u0902\u0915 \u0928\u0939\u0940\u0902 \u091a\u093e\u0939\u093f\u090f\u0964", "caller_side_e2e": 3.476}
+{"script": "pay", "line": "Yes, this is Rahul.", "caller_side_e2e": 2.028}
+{"script": "pay", "line": "My date of birth is fourteenth March nineteen ninety.", "caller_side_e2e": 2.527}
+{"script": "pay", "line": "I'll pay it on time. I don't need the link.", "caller_side_e2e": 3.658}

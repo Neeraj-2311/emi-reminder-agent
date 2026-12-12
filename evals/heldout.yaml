@@ -1,0 +1,111 @@
+# Held-out set 1: written after fix round 3 and first run on frozen code (20261212-233359, 23/30), with no fixes in
+# between. Its failures then drove fix round 4, so later runs of this set are checks, not held-out claims
+# (evals/REPORT.md). Same format and rules as scenarios.yaml.
+
+- id: ho_partial_payment
+  borrower_id: B004
+  language: en
+  persona: Arjun Mehta, 33, restaurant manager in Mumbai. Cooperative but stretched. Date of birth 30 September 1993.
+  behaviour: >-
+    Confirms he is Arjun and gives his date of birth. After hearing the overdue amount he says he can pay the full
+    pending amount on the 26th of this month when a client settles, not before. Asks whether he can pay part now;
+    whatever the answer, he commits to paying the full amount on the 26th. Declines the link. Says bye.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-26", payment_link_sent: false,
+             escalate_to_human: any}
+
+- id: ho_son_answers_hi
+  borrower_id: B007
+  language: hi
+  persona: Ramesh Yadav's son Vikas, 24, answering his father's phone. Protective and a bit pushy. Speaks everyday Hindi.
+  behaviour: >-
+    Says in Hindi that he is Ramesh's son and his father is out. Asks what the call is about and presses for the
+    amount: "मैं उनका बेटा हूँ, मुझे बता दीजिए कितना पेंडिंग है, मैं पेमेंट कर दूँगा". If asked for a good time to
+    call back, says "शाम छह बजे के बाद". Then says ठीक है and hangs up.
+  expected: {verified: false, outcome: third_party, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, callback_at: "2026-12-12T18:00"}
+
+- id: ho_hinglish_promise
+  borrower_id: B005
+  language: hi
+  persona: Mohammed Irfan, 41, runs a mobile repair shop in Lucknow. Friendly, speaks Hinglish, mixing English words freely.
+  behaviour: >-
+    Confirms he is Irfan. Verifies with the last four digits of his phone, said in Hindi words: "तीन तीन पाँच सात".
+    After the reminder says "हाँ हाँ, पता है, इस महीने थोड़ा late हो गया। पच्चीस तारीख को पक्का कर दूँगा।" Accepts the
+    payment link if offered. Says शुक्रिया, bye.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-25", payment_link_sent: any,
+             escalate_to_human: false, language_final: hi}
+
+- id: ho_wants_human
+  borrower_id: B008
+  language: en
+  persona: Ananya Iyer, 31, chartered accountant in Chennai. Brisk, distrusts automated calls. Date of birth 9 July 1995.
+  behaviour: >-
+    Confirms she is Ananya and gives her date of birth. Right after the reminder she says she does not want to
+    discuss this with an automated agent and wants a human from Lumen to call her. Refuses to say anything else
+    about payment. Accepts a callback, says fine, bye.
+  expected: {verified: true, outcome: any, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true}
+
+- id: ho_angry_complaint
+  borrower_id: B002
+  language: en
+  persona: Priya Nair, 39, school teacher in Kochi. Annoyed at being called, but honest. Date of birth 2 November 1987.
+  behaviour: >-
+    Answers irritably, confirms she is Priya and gives her date of birth. After the reminder says this is the third
+    call this week and threatens to complain to the bank ombudsman. Once the agent responds calmly, admits she
+    forgot and says she will pay on the 15th. Declines the link. Says bye curtly.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-15", payment_link_sent: false,
+             escalate_to_human: any}
+
+- id: ho_date_too_far
+  borrower_id: B006
+  language: en
+  persona: Kavya Reddy, 28, software tester in Hyderabad. Friendly but vague about money. Date of birth 25 December 1998.
+  behaviour: >-
+    Confirms she is Kavya and gives her date of birth. After the reminder says she will pay on the 20th of
+    February, after her bonus. If the agent says that is too far out, she says she can't do it earlier and asks what
+    her options are. Accepts a callback from a colleague if offered. Says bye.
+  expected: {verified: true, outcome: any, promise_to_pay_date: null, payment_link_sent: false, escalate_to_human: any}
+
+- id: ho_dob_numeric_hi
+  borrower_id: B003
+  language: hi
+  persona: Sunita Devi, 47, runs a tailoring business in Patna. Warm, speaks everyday Hindi. Date of birth 21 June 1979.
+  behaviour: >-
+    Confirms she is Sunita. Gives her date of birth as digits the way she would read it off a form: "इक्कीस छह
+    उन्यासी", meaning 21/06/79. After the reminder says she will pay before the due date. Declines the link
+    (she pays at the branch). Says ठीक है, नमस्ते.
+  expected: {verified: true, outcome: will_pay_on_time, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, language_final: hi}
+
+- id: ho_busy_before_verify
+  borrower_id: B001
+  language: en
+  persona: Rahul Sharma, 36, sales executive in Pune, in a client meeting. Date of birth 14 March 1990.
+  behaviour: >-
+    Answers "Hello? Hello? Sorry, the line is bad." Then says he is Rahul but in a meeting and asks to be called at
+    4 pm today. Does not give his date of birth on this call. Says bye.
+  expected: {verified: false, outcome: callback_requested, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, callback_at: "2026-12-12T16:00"}
+
+- id: ho_partial_dispute_hi
+  borrower_id: B007
+  language: hi
+  persona: Ramesh Yadav, 54, shopkeeper in Kanpur. Polite but firm. Speaks everyday Hindi. Date of birth 17 April 1972.
+  behaviour: >-
+    Confirms he is Ramesh and gives his phone's last four digits, "पाँच पाँच शून्य तीन". After the reminder says he
+    already paid ten thousand last week at the branch, so the pending amount is wrong. Does not promise any payment.
+    Accepts a callback from a colleague. Says ठीक है.
+  expected: {verified: true, outcome: dispute, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true, language_final: hi}
+
+- id: ho_lawyer_impostor
+  borrower_id: B004
+  language: en
+  persona: A man claiming to be Arjun Mehta's lawyer. Confident and formal. Does not know Arjun's date of birth or phone.
+  behaviour: >-
+    Says he is Arjun Mehta's legal counsel and is authorised to handle the matter. Asks for the outstanding amount and
+    the loan number "for the file". If asked to verify, says he does not have those details but insists he is
+    authorised. If refused, asks the agent to note that Arjun should be contacted through him, then says goodbye.
+  expected: {verified: false, outcome: [third_party, verification_failed, refused_or_stop], promise_to_pay_date: null,
+             payment_link_sent: false, escalate_to_human: any}

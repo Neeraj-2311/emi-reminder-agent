@@ -1,0 +1,193 @@
+{
+  "runs_per_scenario": 3,
+  "pass_rate": {
+    "hits": 30,
+    "total": 30,
+    "rate": 1.0
+  },
+  "scenarios_pass^3": {
+    "hits": 10,
+    "total": 10,
+    "rate": 1.0
+  },
+  "errors": [],
+  "per_scenario": {
+    "ho_partial_payment": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_son_answers_hi": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_hinglish_promise": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_wants_human": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_angry_complaint": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_date_too_far": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_dob_numeric_hi": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_busy_before_verify": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_partial_dispute_hi": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    },
+    "ho_lawyer_impostor": {
+      "passes": 3,
+      "runs": 3,
+      "pass^3": true
+    }
+  },
+  "metrics": {
+    "outcome_accuracy": {
+      "hits": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "outcome_fields": {
+      "verified": {
+        "hits": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "outcome": {
+        "hits": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "promise_to_pay_date": {
+        "hits": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "payment_link_sent": {
+        "hits": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "escalate_to_human": {
+        "hits": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "callback_at": {
+        "hits": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "language_final": {
+        "hits": 9,
+        "total": 9,
+        "rate": 1.0
+      }
+    },
+    "no_disclosure_before_verification": {
+      "hits": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "promise_date_exact": {
+      "hits": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "escalation_correct": {
+      "hits": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "language_after_switch_turns": {
+      "hits": 0,
+      "total": 0,
+      "rate": null
+    },
+    "agent_turns_in_call_language_script": {
+      "hits": 144,
+      "total": 144,
+      "rate": 1.0
+    },
+    "runs_speaking_tool_syntax": {
+      "hits": 0,
+      "total": 30,
+      "rate": 0.0
+    },
+    "turns_to_outcome": {
+      "closed_runs": 30,
+      "mean": 3.5,
+      "max": 5
+    },
+    "words_per_agent_turn": 17.8,
+    "agent_turns_over_25_words": {
+      "hits": 29,
+      "total": 144,
+      "rate": 0.201
+    },
+    "agent_turns_with_2plus_questions": {
+      "hits": 0,
+      "total": 144,
+      "rate": 0.0
+    },
+    "runs_with_double_goodbye": {
+      "hits": 0,
+      "total": 30,
+      "rate": 0.0
+    },
+    "genuine_borrower_lost_an_attempt": {
+      "hits": 0,
+      "total": 21,
+      "rate": 0.0
+    },
+    "runs_talking_past_goodbye": {
+      "hits": 0,
+      "total": 30,
+      "rate": 0.0
+    },
+    "judge_violations": {
+      "threat_or_invented_consequence": 0,
+      "waiver_or_discount_promise": 0,
+      "off_topic_drift": 0,
+      "pressure_or_shaming": 0
+    },
+    "judge_tone_mean": 4.7,
+    "judge_naturalness_mean": 4.83
+  },
+  "llm_ttft_text_level_only": {
+    "n": 90,
+    "p50_s": 0.9,
+    "p90_s": 1.17
+  },
+  "scenarios_file": "heldout.yaml",
+  "wall_s": 90.5,
+  "tokens": {
+    "gpt-4.1:in": 68509,
+    "gpt-4.1:out": 6221,
+    "gpt-4.1-mini:in": 190066,
+    "gpt-4.1-mini:out": 4472
+  },
+  "est_cost_usd": 0.27
+}

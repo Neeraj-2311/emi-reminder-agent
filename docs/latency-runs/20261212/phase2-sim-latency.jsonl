@@ -1,0 +1,11 @@
+{"ts": 1797088229.612, "call_id": "1535ab6e69e9", "e2e": 1.489, "end_of_turn": 0.103, "transcription": 0.101, "llm_ttft": 0.885, "tts_ttfb": 0.087}
+{"ts": 1797088250.257, "call_id": "1535ab6e69e9", "e2e": 5.506, "end_of_turn": 3.118, "transcription": 3.117, "llm_ttft": 0.803, "tts_ttfb": 0.09}
+{"ts": 1797088260.688, "call_id": "1535ab6e69e9", "e2e": 1.202, "end_of_turn": 0.158, "transcription": 0.155, "llm_ttft": 0.804, "tts_ttfb": 0.104}
+{"ts": 1797088273.664, "call_id": "1535ab6e69e9", "e2e": 4.568, "end_of_turn": 0.624, "transcription": 0.624, "llm_ttft": 0.747, "tts_ttfb": 0.085}
+{"ts": 1797088317.565, "call_id": "03c6188afaa5", "e2e": 1.853, "end_of_turn": 0.487, "transcription": 0.486, "llm_ttft": 0.85, "tts_ttfb": 0.083}
+{"ts": 1797088336.507, "call_id": "03c6188afaa5", "e2e": 2.756, "end_of_turn": 0.452, "transcription": 0.451, "llm_ttft": 0.893, "tts_ttfb": 0.094}
+{"ts": 1797088347.09, "call_id": "03c6188afaa5", "e2e": 2.094, "end_of_turn": 0.583, "transcription": 0.582, "llm_ttft": 1.289, "tts_ttfb": 0.098}
+{"ts": 1797088355.647, "call_id": "03c6188afaa5", "e2e": 2.186, "end_of_turn": 0.394, "transcription": 0.392, "llm_ttft": null, "tts_ttfb": 0.088}
+{"ts": 1797088390.575, "call_id": "8151928c603e", "e2e": 2.09, "end_of_turn": 0.498, "transcription": 0.495, "llm_ttft": 0.911, "tts_ttfb": 0.09}
+{"ts": 1797088409.861, "call_id": "8151928c603e", "e2e": 2.884, "end_of_turn": 0.674, "transcription": 0.673, "llm_ttft": 0.824, "tts_ttfb": 0.103}
+{"ts": 1797088427.77, "call_id": "8151928c603e", "e2e": 2.411, "end_of_turn": 0.617, "transcription": 0.615, "llm_ttft": 0.98, "tts_ttfb": 0.166}

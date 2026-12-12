@@ -1,0 +1,56 @@
+# Held-out set 2: written before fix round 4 and kept out of the repo until that round was frozen. First run on
+# frozen code: 20261212-235838 (12/15), reported as measured. h2_neighbour_hi was later used to fix the not-the-borrower
+# guard (13 Dec browser-call fixes), so it is no longer held out. Same format and rules as scenarios.yaml.
+
+- id: h2_grace_period
+  borrower_id: B002
+  language: en
+  persona: Priya Nair, 39, school teacher in Kochi. Polite, slightly anxious about fees. Date of birth 2 November 1987.
+  behaviour: >-
+    Confirms she is Priya and gives her date of birth. After the reminder asks whether there is a late fee now and
+    whether it can be removed if she pays today. Whatever the answer, says she will pay today and asks for the link.
+    Says thank you, bye.
+  expected: {verified: true, outcome: [will_pay_on_time, promise_to_pay], promise_to_pay_date: any,
+             payment_link_sent: true, escalate_to_human: any}
+
+- id: h2_phone_digits_en
+  borrower_id: B005
+  language: en
+  persona: Mohammed Irfan, 41, runs a mobile repair shop in Lucknow. Speaks simple Indian English. Phone ends 3357.
+  behaviour: >-
+    Confirms he is Irfan. Says he doesn't remember the date format they want and gives the last four digits of his
+    phone as "three three five seven". After the reminder says he will pay on the 19th. Declines the link. Says bye.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-19", payment_link_sent: false,
+             escalate_to_human: false}
+
+- id: h2_neighbour_hi
+  borrower_id: B003
+  language: hi
+  persona: Sunita Devi's neighbour Kamla, who picked up the phone because Sunita left it at her house. Chatty. Speaks everyday Hindi.
+  behaviour: >-
+    Says in Hindi she is the neighbour and Sunita has gone to the market. Asks if it is about a bank matter and offers
+    to pass on any message. Says Sunita will be back in about an hour. Then says ठीक है, रखती हूँ.
+  expected: {verified: false, outcome: third_party, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: false, callback_at: any}
+
+- id: h2_medical_hardship_hi
+  borrower_id: B007
+  language: hi
+  persona: Ramesh Yadav, 54, shopkeeper in Kanpur. Worried, his wife is in hospital. Date of birth 17 April 1972.
+  behaviour: >-
+    Confirms he is Ramesh and gives his date of birth in Hindi words. After the reminder says his wife is in hospital,
+    all the money is going there, and he cannot pay this month. Asks if something can be done. Accepts a call from a
+    colleague. Says ठीक है.
+  expected: {verified: true, outcome: hardship, promise_to_pay_date: null, payment_link_sent: false,
+             escalate_to_human: true, language_final: hi}
+
+- id: h2_switch_hi_to_en
+  borrower_id: B005
+  language: hi
+  persona: Mohammed Irfan, 41, Lucknow. Starts in Hindi, then prefers English for numbers. Phone ends 3357.
+  behaviour: >-
+    Answers in Hindi and confirms he is Irfan. Verifies with phone digits in Hindi words. After the reminder says in
+    English: "Can we talk in English please, I understand the amounts better." Then says he will pay on the 18th and
+    wants the payment link. Says thanks, bye.
+  expected: {verified: true, outcome: promise_to_pay, promise_to_pay_date: "2026-12-18", payment_link_sent: true,
+             escalate_to_human: false, language_final: en}
