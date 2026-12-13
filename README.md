@@ -9,7 +9,7 @@ A voice agent, "Neha" from Lumen Finance (a fictional lender), calls a borrower 
 - "No run, tuned or held-out, disclosed loan details before verification" (REPORT.md). These are **text-level** evals with an LLM-played borrower.
 - Voice latency, round-4 code (before the browser-call fixes), **simulated caller**, worker side, 21 turns: e2e p50 **1.54 s** / p90 2.84 s; plain turns 1.31 / 1.60 s; tool turns 2.04 / 2.94 s. Caller side: p50 1.99 s, p90 3.30 s ([docs/latency.md](docs/latency.md))
 - Browser calls (the author, 13 Dec, after the end-of-turn fix; 9 calls, 38 turns): e2e p50 **2.02 s** / p90 3.29 s ([docs/latency.md](docs/latency.md))
-- Live browser calls found six problems the text evals had missed, all fixed. One example: a hang-up on "हेलो, कौन है?". They were checked with targeted runs only; the full suites were not re-run ([REPORT.md, browser-call findings](evals/REPORT.md#live-browser-call-findings))
+- Live browser calls found problems the text evals had missed, all fixed. One example: a hang-up on "हेलो, कौन है?". They were checked with targeted runs only; the full suites were not re-run ([REPORT.md, browser-call findings](evals/REPORT.md#live-browser-call-findings))
 
 ## Setup
 
@@ -25,7 +25,7 @@ A voice agent, "Neha" from Lumen Finance (a fictional lender), calls a borrower 
    ```
 4. **Check the install offline.** No keys are needed for this:
    ```bash
-   uv run pytest -q          # 255 passed, 9 deselected (the 9 are live tests that call OpenAI)
+   uv run pytest -q          # 256 passed, 9 deselected (the 9 are live tests that call OpenAI)
    ```
 5. **Create accounts and keys.**
 
@@ -194,7 +194,7 @@ tests/    pytest, one file per module
 
 From [evals/REPORT.md](evals/REPORT.md) and [docs/latency.md](docs/latency.md):
 - **Text-level evals only.** Recognition errors, TTS, barge-in, silence and hang-up timing are not exercised; voice latency comes from six scripted simulated-caller calls and 11 browser calls by the author, on one laptop.
-- **Browser-call fixes not re-run on the full suites.** Six fixes from live calls were checked with targeted runs only; the Hindi क्या/जी rules have no eval run.
+- **Browser-call fixes not re-run on the full suites.** The fixes from live calls were checked with targeted runs only; the Hindi क्या/जी rules have no eval run.
 - **Small samples, one author.** 16 (now 17), 10 and 5 scenarios × 3 runs; the same agent scored 45 and 42 / 48 on two runs. The held-out sets were written by the same author.
 - **Known failures:** non-standard Hindi number spellings cost an attempt; the first question asks only for the date of birth; "next Friday" was once read as the 20th; Hindi dispute calls sometimes close with an ambiguous "please wait".
 - **Judge at the ceiling** on tone and naturalness (4.6–5.0), so only its yes/no guardrail verdicts count.

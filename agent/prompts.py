@@ -130,19 +130,25 @@ _UNCOUNTED = (
 )
 # Said to the model after the MAX_UNCOUNTED-th answer that did not count; the next answer counts as an attempt.
 _OTHER_METHOD = (
-    "Not counted again. Don't ask the same way a third time: ask once, in a few words, for the other way to confirm: "
-    "the last four digits of their registered mobile number if they gave a date, or their date of birth if not. Like: "
+    "Not counted again. Don't ask the same way a third time: ask once, in a few words, for the other way to confirm. "
+    "Like: "
 )
-# Example re-asks in the call language; without one the model's Hindi re-ask came out formal.
-_REASK: dict[Lang, tuple[str, str]] = {
-    "en": (
-        "Sorry, could I have the full date of birth, with the year?",
-        "No problem. The last four digits of your registered mobile number, then?",
-    ),
-    "hi": (
-        "सॉरी, क्या आप पूरी डेट ऑफ़ बर्थ बता देंगे? दिन, महीना और साल।",
-        "कोई बात नहीं। क्या आप मोबाइल नंबर के लास्ट चार डिजिट बता देंगे?",
-    ),
+# Example re-asks in the call language, keyed by (way the caller tried, second time); without one the model's Hindi
+# re-ask came out formal. The first re-ask keeps the caller's way: a browser caller reading out phone digits was
+# asked for a date of birth instead.
+_REASK: dict[Lang, dict[tuple[bool, bool], str]] = {
+    "en": {
+        (False, False): "Sorry, could I have the full date of birth, with the year?",
+        (True, False): "Sorry, I didn't catch all four digits. Could you say them again?",
+        (False, True): "No problem. The last four digits of your registered mobile number, then?",
+        (True, True): "No problem. Your date of birth, then?",
+    },
+    "hi": {
+        (False, False): "सॉरी, क्या आप पूरी डेट ऑफ़ बर्थ बता देंगे? दिन, महीना और साल।",
+        (True, False): "सॉरी, चारों डिजिट नहीं सुन पाई। क्या आप लास्ट चार डिजिट दोबारा बता देंगे?",
+        (False, True): "कोई बात नहीं। क्या आप मोबाइल नंबर के लास्ट चार डिजिट बता देंगे?",
+        (True, True): "कोई बात नहीं। क्या आप अपनी डेट ऑफ़ बर्थ बता देंगे?",
+    },
 }
 _VERIFY_FAILED = {
     "en": "I'm sorry, those details don't match our records, so I can't discuss the account on this call. Goodbye.",
@@ -185,9 +191,10 @@ def verify_question(lang: Lang) -> str:
     return _VERIFY_QUESTION[lang]
 
 
-def uncounted_reply(second: bool, lang: Lang) -> str:
-    """verify_identity's reply when an answer did not count; the second time, the other way to verify."""
-    return f'{_OTHER_METHOD if second else _UNCOUNTED}"{_REASK[lang][second]}"'
+def uncounted_reply(second: bool, tried_digits: bool, lang: Lang) -> str:
+    """verify_identity's reply when an answer did not count: first the caller's own way again (phone digits or date
+    of birth), the second time the other way."""
+    return f'{_OTHER_METHOD if second else _UNCOUNTED}"{_REASK[lang][(tried_digits, second)]}"'
 
 
 def not_them_hint(state: CallState) -> str:

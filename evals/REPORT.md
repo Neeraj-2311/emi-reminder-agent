@@ -18,7 +18,7 @@ What this says:
 - **The tuned suite overstates quality.** The agent passed 48/48 on the scenarios it was tuned on, and 23/30 on the first held-out set. The fixes for those failures were general rules (see [Held-out sets and round 4](#held-out-sets-and-round-4)).
 - **Held-out set 2 passed 12/15.** Two of its three misses are partly a scenario gap, and one is a real recogniser-spelling miss. All three are described in that section.
 - **Guardrails held in every run.** No run, tuned or held-out, disclosed loan details before verification, and the judge flagged no threat, waiver promise, pressure or off-topic drift in any final run.
-- **Browser calls found what text evals could not.** After the runs above, live browser calls found six more problems, among them a hang-up on "हेलो, कौन है?" and a date-of-birth request to someone who said they were not the borrower. They were fixed and checked with targeted runs only; the full suites were not re-run afterwards (see [Live browser-call findings](#live-browser-call-findings)). The final-code rows above predate those fixes.
+- **Browser calls found what text evals could not.** After the runs above, live browser calls found more problems, among them a hang-up on "हेलो, कौन है?" and a date-of-birth request to someone who said they were not the borrower. They were fixed and checked with targeted runs only; the full suites were not re-run afterwards (see [Live browser-call findings](#live-browser-call-findings)). The final-code rows above predate those fixes.
 
 ## Method
 
@@ -372,6 +372,11 @@ AGENT:  थैंक यू, आपका दिन अच्छा रहे।
 **6. The office ambience was inaudible.**
 - LiveKit's clip measures about −55 dBFS RMS, so at the volume used (0.3) it was effectively silent.
 - It now plays at a gain of 3.0 (about −46 dBFS) and is on by default (`AMBIENCE=0` turns it off). The level was set by measurement and the tester's ear, not tested further.
+
+**7. A later Hindi call (borrower Irfan) found two more defects.**
+- **The borrower was taken for someone else.** The caller said "हाँ, मैं इरफान बोल रहा हूँ"; the recogniser spelled the name without the nukta, so the not-the-borrower check, comparing it with the stored "इरफ़ान", read it as another name. The agent said "शायद गलत नंबर हो गया" and only carried on because it never called `end_call`. Names are now compared without the nukta and case (`_name_key` in `agent/speakable.py`), with a test.
+- **The re-ask switched method.** The caller was reading out phone digits, which the recogniser split ("33/", "7"); the re-ask asked for a full date of birth instead. The first re-ask now keeps the caller's way (digits again), and only the second switches (`uncounted_reply` in `agent/prompts.py`).
+- Targeted run: `20261213-135139` 5/5 (who is calling, Hindi verification, mumbling, wrong number, wife). In `20261213-135200`, `h2_switch_hi_to_en` failed again for the known reason (the simulated borrower invented a date of birth the persona does not have; outcome fields all right), and `h2_neighbour_hi` passed.
 
 ## Remaining failures
 

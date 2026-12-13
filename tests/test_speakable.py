@@ -205,3 +205,10 @@ def test_precomposed_nukta_letters_match() -> None:
     assert denies_being(precomposed, NAMES)
     assert denies_being("\u0917\u0932\u0924 \u0928\u0902\u092c\u0930 \u0939\u0948", NAMES)  # गलत नंबर
     assert denies_being("\u095a\u0932\u0924 \u0928\u0902\u092c\u0930 \u0939\u0948", NAMES)  # ग़लत with U+095A
+
+
+def test_borrower_name_spelled_without_nukta_is_not_a_denial() -> None:
+    names = ("Irfan", "इरफ़ान")
+    assert not denies_being("हाँ, मैं इरफान बोल रहा हूँ।", names)
+    assert not denies_being("Yes, this is irfan speaking.", names)
+    assert denies_being("मैं सलमा बोल रही हूँ, उनकी पड़ोसी।", names)

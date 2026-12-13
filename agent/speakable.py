@@ -113,6 +113,12 @@ _NOT_THE_BORROWER = _compile(f"{_WRONG_NUMBER}|{_SPEAKING_FOR_THEM}|{_AWAY}", re
 _SELF_INTRO = _compile(r"(मैं|\bthis is|\bit'?s)\s+(\S+)\s+(बोल\s+(रहा|रही)|speaking\b|here\b)", re.I)
 
 
+def _name_key(name: str) -> str:
+    """A name as compared: without the nukta and case, so the recogniser's "इरफान" or "irfan" is the borrower
+    "इरफ़ान" (a browser call treated "मैं इरफान बोल रहा हूँ" as someone else)."""
+    return name.replace("\u093c", "").casefold()
+
+
 def denies_being(text: str, names: tuple[str, ...]) -> bool:
     """Whether the caller says they are not the borrower (`names`: the first name in each script)."""
     text, names = _nfc(text), tuple(_nfc(n) for n in names)
@@ -124,7 +130,8 @@ def denies_being(text: str, names: tuple[str, ...]) -> bool:
         re.I,
     )
     other = _SELF_INTRO.search(text)
-    gave_another_name = bool(other) and other.group(2).strip(".,।!?") not in (*names, "ही", "हीं")
+    own = {_name_key(n) for n in (*names, "ही", "हीं")}
+    gave_another_name = bool(other) and _name_key(other.group(2).strip(".,।!?")) not in own
     return bool(_NOT_THE_BORROWER.search(text) or (named and by_name.search(text)) or gave_another_name)
 
 

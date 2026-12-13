@@ -186,7 +186,8 @@ class VerifyAgent(_CallAgent):
         if verdict == "match":
             return ReminderAgent(state, chat_ctx=self.chat_ctx)
         if verdict == "unsaid":
-            return uncounted_reply(state.uncounted == MAX_UNCOUNTED, state.language)
+            tried_digits = answer.strip().isdigit() and len(answer.strip()) <= 4
+            return uncounted_reply(state.uncounted == MAX_UNCOUNTED, tried_digits, state.language)
         if state.outcome == "verification_failed":
             # Code closes: in evals the model kept asking after the second miss and ended as refused_or_stop.
             state.closing = True

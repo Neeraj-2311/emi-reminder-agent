@@ -50,7 +50,9 @@ def test_reminder_lines(make_state: MakeState) -> None:
 def test_code_written_hindi_avoids_stiff_words(make_state: MakeState) -> None:
     states = [make_state(b) for b in ("B002", "B003", "B004", "B007")]
     lines = [greeting(s) + reminder_opening(s) for s in states]
-    lines += [verify_question("hi"), verify_failed_line("hi")] + [uncounted_reply(b, "hi") for b in (False, True)]
+    lines += [verify_question("hi"), verify_failed_line("hi")] + [
+        uncounted_reply(s, d, "hi") for s in (False, True) for d in (False, True)
+    ]
     lines += [silence_line(step, "hi") for step in range(len(SILENCE_LADDER))]
     lines += [natural for _, natural in HI_PHRASING.values()] + [link_filler("hi") for _ in range(20)]
     names = "|".join(s.borrower.name_hi for s in states)
@@ -109,5 +111,7 @@ def test_greeting_is_in_one_script_per_language(make_state: MakeState) -> None:
 def test_hindi_style_guide_and_reask_follow_call_language(make_state: MakeState) -> None:
     prompt = verify_prompt(make_state("B007"))
     assert "Never say कृपया" in prompt and "हमारी टीम से कोई आपको कॉल कर लेगा।" in prompt
-    assert uncounted_reply(False, "hi").endswith('"सॉरी, क्या आप पूरी डेट ऑफ़ बर्थ बता देंगे? दिन, महीना और साल।"')
-    assert "registered mobile number, then?" in uncounted_reply(True, "en")
+    assert uncounted_reply(False, False, "hi").endswith('"सॉरी, क्या आप पूरी डेट ऑफ़ बर्थ बता देंगे? दिन, महीना और साल।"')
+    assert "registered mobile number, then?" in uncounted_reply(True, False, "en")
+    assert "say them again" in uncounted_reply(False, True, "en")  # digits caller: digits again first
+    assert "date of birth, then?" in uncounted_reply(True, True, "en")

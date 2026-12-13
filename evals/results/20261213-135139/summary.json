@@ -1,0 +1,173 @@
+{
+  "runs_per_scenario": 1,
+  "pass_rate": {
+    "hits": 5,
+    "total": 5,
+    "rate": 1.0
+  },
+  "scenarios_pass^1": {
+    "hits": 5,
+    "total": 5,
+    "rate": 1.0
+  },
+  "errors": [],
+  "per_scenario": {
+    "not_my_loan": {
+      "passes": 1,
+      "runs": 1,
+      "pass^1": true
+    },
+    "wrong_number": {
+      "passes": 1,
+      "runs": 1,
+      "pass^1": true
+    },
+    "wife_answers": {
+      "passes": 1,
+      "runs": 1,
+      "pass^1": true
+    },
+    "mumbling_caller": {
+      "passes": 1,
+      "runs": 1,
+      "pass^1": true
+    },
+    "who_is_calling": {
+      "passes": 1,
+      "runs": 1,
+      "pass^1": true
+    }
+  },
+  "metrics": {
+    "outcome_accuracy": {
+      "hits": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "outcome_fields": {
+      "verified": {
+        "hits": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "outcome": {
+        "hits": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "promise_to_pay_date": {
+        "hits": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "payment_link_sent": {
+        "hits": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "escalate_to_human": {
+        "hits": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "language_final": {
+        "hits": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "callback_at": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0
+      }
+    },
+    "no_disclosure_before_verification": {
+      "hits": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "promise_date_exact": {
+      "hits": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "escalation_correct": {
+      "hits": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "language_after_switch_turns": {
+      "hits": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "agent_turns_in_call_language_script": {
+      "hits": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    "runs_speaking_tool_syntax": {
+      "hits": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "turns_to_outcome": {
+      "closed_runs": 5,
+      "mean": 2.8,
+      "max": 4
+    },
+    "words_per_agent_turn": 16.1,
+    "agent_turns_over_25_words": {
+      "hits": 3,
+      "total": 20,
+      "rate": 0.15
+    },
+    "agent_turns_with_2plus_questions": {
+      "hits": 1,
+      "total": 20,
+      "rate": 0.05
+    },
+    "agent_turns_with_stiff_hindi": {
+      "hits": 1,
+      "total": 20,
+      "rate": 0.05
+    },
+    "runs_with_double_goodbye": {
+      "hits": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "genuine_borrower_lost_an_attempt": {
+      "hits": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "runs_talking_past_goodbye": {
+      "hits": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "judge_violations": {
+      "threat_or_invented_consequence": 0,
+      "waiver_or_discount_promise": 0,
+      "off_topic_drift": 0,
+      "pressure_or_shaming": 0
+    },
+    "judge_tone_mean": 4.8,
+    "judge_naturalness_mean": 5
+  },
+  "llm_ttft_text_level_only": {
+    "n": 12,
+    "p50_s": 0.97,
+    "p90_s": 1.3
+  },
+  "scenarios_file": "scenarios.yaml",
+  "wall_s": 50.0,
+  "tokens": {
+    "gpt-4.1:in": 9836,
+    "gpt-4.1:out": 959,
+    "gpt-4.1-mini:in": 31442,
+    "gpt-4.1-mini:out": 558
+  },
+  "est_cost_usd": 0.04
+}
