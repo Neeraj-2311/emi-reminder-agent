@@ -37,6 +37,8 @@ A voice agent, "Neha" from Lumen Finance (a fictional lender), calls a borrower 
    | `CARTESIA_API_KEY` | [play.cartesia.ai](https://play.cartesia.ai) | Text-to-speech |
    | `DEEPGRAM_API_KEY` | [deepgram.com](https://console.deepgram.com) | Only for the `STT=deepgram` fallback |
 
+   **Which keys each task needs:** a voice call needs the three LiveKit values plus OpenAI, Soniox and Cartesia. The evals (`evals.run`) and live tests need only `OPENAI_API_KEY`. The offline tests (`pytest -q`) and `--rescore` need no keys.
+
 6. **Fill in `.env`.**
    ```bash
    cp .env.example .env      # then paste the keys; keep AGENT_NAME=lumen-emi-agent
